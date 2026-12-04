@@ -4,11 +4,11 @@
   "Evan",
   "Mayank"
  ],
- "sessions_rated": 56,
- "sessions_dated": 56,
- "sessions_listed": 66,
+ "sessions_rated": 57,
+ "sessions_dated": 57,
+ "sessions_listed": 63,
  "reports": 16,
- "overall_average": 7.15,
+ "overall_average": 7.14,
  "curator": {
   "Nick": {
    "picks": 19,
@@ -30,14 +30,14 @@
   }
  },
  "taste": {
-  "Evan|Nick": 0.356,
-  "Evan|Mayank": 0.16,
-  "Mayank|Nick": 0.235
+  "Evan|Nick": 0.358,
+  "Evan|Mayank": 0.162,
+  "Mayank|Nick": 0.238
  },
  "contrarian": {
-  "Nick": 1.15,
-  "Evan": 1.14,
-  "Mayank": 1.05
+  "Nick": 1.14,
+  "Evan": 1.12,
+  "Mayank": 1.04
  },
  "genres": [
   {
@@ -77,8 +77,8 @@
   },
   {
    "genre": "Rock",
-   "sessions": 13,
-   "average": 6.89
+   "sessions": 14,
+   "average": 6.86
   },
   {
    "genre": "Psychobilly",
@@ -432,6 +432,12 @@
    "artist": "Roy Orbinson",
    "average": 7.63,
    "rolling6": 7.46
+  },
+  {
+   "date": "2026-11-12",
+   "artist": "Blues Traveler",
+   "average": 6.43,
+   "rolling6": 7.14
   }
  ],
  "ranked": [
@@ -1391,6 +1397,28 @@
    ]
   },
   {
+   "artist": "Blues Traveler",
+   "slug": "blues_traveler",
+   "submitter": null,
+   "genre": "Rock",
+   "start": "2026-11-12",
+   "average": 6.43,
+   "stdev": 0.605,
+   "scores": {
+    "Nick": 5.75,
+    "Evan": 6.65,
+    "Mayank": 6.9
+   },
+   "has_report": true,
+   "albums": [
+    "Four",
+    "Blues Traveler",
+    "Travelers and Thieves",
+    "Bridge",
+    "Traveler's Blues"
+   ]
+  },
+  {
    "artist": "Osees",
    "slug": "osees",
    "submitter": "Nick",
@@ -1642,34 +1670,14 @@
    "submitter": "Mayank"
   },
   {
-   "artist": "Blues Traveler",
-   "slug": "blues_traveler",
-   "submitter": null
-  },
-  {
    "artist": "Alanis Morrisette",
    "slug": "alanis_morrisette",
    "submitter": null
   },
   {
-   "artist": "Keith Jarrett",
-   "slug": "keith_jarrett",
-   "submitter": "Nick"
-  },
-  {
-   "artist": "Leonard Cohen",
-   "slug": "leonard_cohen",
-   "submitter": "Nick"
-  },
-  {
-   "artist": "Spoon",
-   "slug": "spoon",
-   "submitter": "Nick"
-  },
-  {
-   "artist": "Kamasi Washington",
-   "slug": "kamasi_washington",
-   "submitter": "Nick"
+   "artist": "Michael Kiwanuka",
+   "slug": "michael_kiwanuka",
+   "submitter": null
   },
   {
    "artist": "Jeff Lynne & ELO",
@@ -1678,19 +1686,19 @@
   }
  ],
  "current": {
-  "artist": "Blues Traveler",
-  "slug": "blues_traveler",
+  "artist": "Michael Kiwanuka",
+  "slug": "michael_kiwanuka",
   "submitter": null,
   "start": null,
   "end": null,
   "albums": [
-   "Four",
-   "Blues Traveler",
-   "Travelers and Thieves",
-   "Bridge",
-   "Traveler's Blues"
+   "Love and Hate",
+   "kiwanuka",
+   "fudge",
+   "small changes",
+   "home again"
   ],
-  "has_report": true
+  "has_report": false
  },
  "current_issue": null
 }
