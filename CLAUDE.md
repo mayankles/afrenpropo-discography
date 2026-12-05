@@ -194,8 +194,14 @@ beats "atmospheric production."
 
 **Highlighting is not your job.** The renderer matches the club's chosen albums
 against your titles and applies the star and the highlight class. Never add
-stars or highlight markers yourself. Just make sure every album the club is
-listening to actually appears in the report — a missing one fails the build.
+stars or highlight markers yourself.
+
+Do still make sure every album the club is listening to appears in the report,
+under the title the artist actually released it as. Matching folds accents,
+case, parentheses and `&`/`and`, so write the correct title rather than copying
+a spelling from the spreadsheet. An album that can't be matched is reported as a
+warning and simply goes unhighlighted — it never blocks the report, so don't
+distort a title to force a match.
 
 **Non-studio albums.** If a requested album is a live record, compilation or
 side-project release, include it — don't refuse or drop it. Set `format:`:
@@ -286,6 +292,6 @@ format-tag suppression in single-format reports, the stylesheet.
 - [ ] Synopsis is 3–4 narrative paragraphs with a point of view, not a summary
 - [ ] Scope note states what was excluded *and why*
 - [ ] Eras reflect real shifts and are named meaningfully
-- [ ] Every album the club is listening to appears in the report
+- [ ] Every album the club is listening to appears, correctly titled
 - [ ] Notes columns say something specific about each record
 - [ ] Nothing invented — gaps written as "details limited"

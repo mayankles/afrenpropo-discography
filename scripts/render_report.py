@@ -21,12 +21,15 @@ from __future__ import annotations
 import argparse
 import difflib
 import html
+import os
 import re
 import sys
 import unicodedata
 from pathlib import Path
 
 import yaml
+
+from textnorm import compare_key
 
 SCRIPTS = Path(__file__).resolve().parent
 REPO = SCRIPTS.parent
@@ -65,14 +68,10 @@ def normalize_title(s) -> str:
     """Fold an album title for comparison.
 
     Spreadsheet cells carry band attributions in parentheses, curly
-    apostrophes, stray case and the odd typo; report titles do not.
+    apostrophes, stray case, "and" where the sleeve says "&", and the odd typo;
+    report titles do not.
     """
-    s = unicodedata.normalize("NFKD", str(s))
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    s = s.replace("’", "'").replace("…", "...")
-    s = re.sub(r"\([^)]*\)", " ", s)
-    s = re.sub(r"[^a-z0-9']+", " ", s.lower()).strip()
-    return re.sub(r"^(the|a)\s+", "", s)
+    return compare_key(s)
 
 
 # --------------------------------------------------------------------------
@@ -163,13 +162,14 @@ def all_albums(r: dict):
 def match_highlights(r: dict, requested: list[str]) -> tuple[set[str], list[str]]:
     """Map the club's album strings onto report rows.
 
-    An album the club listened to that is missing from the report is a real
-    inconsistency, not a highlighting nicety, so it is reported as an error
-    rather than silently skipped.
+    Returns the titles to star and a note for each album that could not be
+    placed. An unmatched album never blocks the report: the research is the
+    valuable part and a missing star is not worth withholding it over. The
+    note is surfaced instead -- in the run log, and in the pull request body.
     """
     titles = {normalize_title(a["title"]): a["title"] for _, a in all_albums(r)}
     matched: set[str] = set()
-    errs: list[str] = []
+    unmatched: list[str] = []
     for want in requested:
         key = normalize_title(want)
         if not key:
@@ -183,10 +183,10 @@ def match_highlights(r: dict, requested: list[str]) -> tuple[set[str], list[str]
             print(f"  matched {want!r} -> {titles[close[0]]!r} (fuzzy)", file=sys.stderr)
         else:
             best = difflib.get_close_matches(key, list(titles), n=2, cutoff=0.4)
-            hint = f" Closest: {', '.join(titles[b] for b in best)}." if best else ""
-            errs.append(f"album {want!r} is not in the report, so it cannot be "
-                        f"highlighted.{hint}")
-    return matched, errs
+            hint = f" Closest in the report: {', '.join(titles[b] for b in best)}." if best else ""
+            unmatched.append(f"{want!r} is not in the report, so it was not "
+                             f"highlighted.{hint}")
+    return matched, unmatched
 
 
 # --------------------------------------------------------------------------
@@ -285,6 +285,23 @@ def render(r: dict, highlights: set[str]) -> str:
 # CLI
 # --------------------------------------------------------------------------
 
+def report_unmatched(src: Path, unmatched: list[str]) -> None:
+    """Surface albums that could not be placed, without failing the run."""
+    if not unmatched:
+        return
+    for note in unmatched:
+        print(f"warning: {note}", file=sys.stderr)
+        if os.environ.get("GITHUB_ACTIONS"):
+            print(f"::warning file={src}::{note}")
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a", encoding="utf-8") as fh:
+            fh.write("unmatched<<UNMATCHED_EOF\n")
+            for note in unmatched:
+                fh.write(f"- {note}\n")
+            fh.write("UNMATCHED_EOF\n")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -305,15 +322,17 @@ def main(argv=None) -> int:
     errs = validate(report)
     requested = [p.strip() for p in args.highlight.split(";") if p.strip()]
     highlights: set[str] = set()
+    unmatched: list[str] = []
     if not errs and requested:
-        highlights, match_errs = match_highlights(report, requested)
-        errs += match_errs
+        highlights, unmatched = match_highlights(report, requested)
 
     if errs:
         print(f"{src.name}: {len(errs)} problem(s)", file=sys.stderr)
         for e in errs:
             print(f"  - {e}", file=sys.stderr)
         return 1
+
+    report_unmatched(src, unmatched)
 
     albums = sum(1 for _ in all_albums(report))
     if args.validate_only:

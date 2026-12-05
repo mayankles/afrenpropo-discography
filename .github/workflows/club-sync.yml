@@ -189,11 +189,10 @@ jobs:
 
               python3 scripts/render_report.py data/reports/${{ steps.club.outputs.slug }}.yaml --validate-only
 
-            If a message says an album the club chose is missing from the report,
-            the fix is to add that album with real researched detail -- not to
-            rename an existing row to match. Change nothing outside that one file.
+            Change nothing outside that one file.
 
       - name: Render the report
+        id: render
         if: steps.club.outputs.needed == 'true' && steps.branch.outputs.exists == 'false'
         env:
           SLUG: ${{ steps.club.outputs.slug }}
@@ -201,6 +200,37 @@ jobs:
         run: |
           python3 scripts/render_report.py "data/reports/${SLUG}.yaml" \
             --highlight "$ALBUMS"
+
+      # The club picks the artist first and the albums over the following days,
+      # so a report routinely lands before its highlights exist -- and once it
+      # exists, nothing used to look at it again. Rendering is idempotent, so
+      # re-run it and commit only when the output actually changes. This also
+      # carries stylesheet changes into every YAML-backed report for free.
+      # [skip ci] keeps the html/** push trigger from starting a second run.
+      - name: Re-render the existing report
+        if: steps.club.outputs.needed == 'false' && steps.club.outputs.slug != ''
+        env:
+          SLUG: ${{ steps.club.outputs.slug }}
+          ALBUMS: ${{ steps.club.outputs.albums }}
+        run: |
+          SOURCE="data/reports/${SLUG}.yaml"
+          PAGE="html/${SLUG}_discography.html"
+          if [ ! -f "$SOURCE" ]; then
+            echo "No ${SOURCE} -- this report predates the YAML format. Skipping."
+            exit 0
+          fi
+          python3 scripts/render_report.py "$SOURCE" --highlight "$ALBUMS"
+          if git diff --quiet -- "$PAGE"; then
+            echo "Already up to date with the spreadsheet."
+          else
+            echo "Highlights changed; committing."
+            git --no-pager diff --stat -- "$PAGE"
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$PAGE"
+            git commit -m "Update ${SLUG} highlights from the spreadsheet [skip ci]"
+            git push
+          fi
 
       - name: Open a pull request
         if: steps.club.outputs.needed == 'true' && steps.branch.outputs.exists == 'false'
@@ -211,6 +241,7 @@ jobs:
           SLUG: ${{ steps.club.outputs.slug }}
           ALBUMS: ${{ steps.club.outputs.albums }}
           RETRIED: ${{ steps.validate.outputs.ok == 'false' && 'yes' || 'no' }}
+          UNMATCHED: ${{ steps.render.outputs.unmatched }}
         run: |
           SOURCE="data/reports/${SLUG}.yaml"
           PAGE="html/${SLUG}_discography.html"
@@ -238,6 +269,10 @@ jobs:
           artist in the club spreadsheet and no report existed yet.
 
           Albums highlighted: ${ALBUMS:-none chosen yet}
+          ${UNMATCHED:+
+          Not highlighted, because no album in the report matched:
+          ${UNMATCHED}
+          }
 
           Review \`${SOURCE}\` -- that is the source. \`${PAGE}\` is generated
           from it by \`scripts/render_report.py\` and can be regenerated at any

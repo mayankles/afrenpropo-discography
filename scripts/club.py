@@ -35,6 +35,8 @@ from pathlib import Path
 warnings.filterwarnings("ignore", module="openpyxl")
 import openpyxl
 
+from textnorm import slug as _slug
+
 SCRIPTS = Path(__file__).resolve().parent
 REPO = SCRIPTS.parent
 
@@ -158,17 +160,10 @@ def load_aliases() -> dict:
 def slugify(name: str) -> str:
     """Artist name -> report filename stem, matching the existing html/ files.
 
-    Drops parentheticals ('Bela Fleck (non-Flecktones)'), strips accents, and
-    removes a leading 'The' -- the repo has mars_volta_discography.html, not
-    the_mars_volta_discography.html.
+    Folding lives in textnorm so this and the renderer's album matching cannot
+    disagree about what counts as the same name.
     """
-    text = unicodedata.normalize("NFKD", str(name))
-    text = "".join(ch for ch in text if not unicodedata.combining(ch))
-    text = re.sub(r"\([^)]*\)", " ", text)
-    text = text.lower().replace("&", " and ")
-    text = re.sub(r"[^a-z0-9]+", " ", text).strip()
-    text = re.sub(r"^the\s+", "", text)
-    return re.sub(r"\s+", "_", text)
+    return _slug(name)
 
 
 def resolve(name: str, aliases: dict) -> tuple[str, str]:
