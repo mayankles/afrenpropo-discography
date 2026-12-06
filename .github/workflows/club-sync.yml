@@ -258,6 +258,10 @@ jobs:
           git commit -m "Add ${ARTIST} discography report"
           git push -u origin "$BRANCH"
 
+          UNMATCHED_NOTE=""
+          if [ -n "$UNMATCHED" ]; then
+            UNMATCHED_NOTE=$'\n\nNot highlighted, because no album in the report matched:\n'"${UNMATCHED}"
+          fi
           NOTE=""
           if [ "$RETRIED" = "yes" ]; then
             NOTE=$'\n\nThe first draft failed validation and was corrected on a second\npass. Worth a slightly closer read than usual.'
@@ -268,11 +272,7 @@ jobs:
           Generated automatically because **${ARTIST}** is the green-highlighted
           artist in the club spreadsheet and no report existed yet.
 
-          Albums highlighted: ${ALBUMS:-none chosen yet}
-          ${UNMATCHED:+
-          Not highlighted, because no album in the report matched:
-          ${UNMATCHED}
-          }
+          Albums highlighted: ${ALBUMS:-none chosen yet}${UNMATCHED_NOTE}
 
           Review \`${SOURCE}\` -- that is the source. \`${PAGE}\` is generated
           from it by \`scripts/render_report.py\` and can be regenerated at any
