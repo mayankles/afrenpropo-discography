@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Kiwanuka - Studio Albums, Musicians &amp; Instrumentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,900&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Canonical report stylesheet -- the single source of truth for report
+   appearance. scripts/render_report.py inlines this into every generated
+   report. Edit here, re-render, and every report changes together. */
+
+:root {
+    --bg: #17130f; --bg-card: #1f1a15; --bg-soft: #251f19;
+    --ink: #f2e9db; --ink-dim: #a8997f; --amber: #e8b04b; --line: #3a3128;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Fraunces', Georgia, serif;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(232,176,75,0.06), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(200,133,43,0.05), transparent 45%);
+    background-attachment: fixed;
+    color: var(--ink);
+    padding: clamp(1rem, 3vw, 2.5rem);
+    line-height: 1.6;
+}
+.container {
+    max-width: 1500px; margin: 0 auto; background-color: var(--bg-card);
+    padding: clamp(1.4rem, 3vw, 2.4rem); border: 1px solid var(--line);
+    border-radius: 4px; box-shadow: 0 2px 28px rgba(0,0,0,0.45);
+}
+h1 {
+    font-family: 'Fraunces', Georgia, serif; font-weight: 900; text-align: center;
+    color: var(--ink); font-size: clamp(1.7rem, 4vw, 2.1rem);
+    letter-spacing: -0.015em; margin-bottom: 10px; line-height: 1.1;
+}
+.subtitle {
+    font-family: 'Spline Sans Mono', monospace; text-align: center;
+    color: var(--ink-dim); margin-bottom: 32px; font-size: 11px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+}
+
+.synopsis {
+    margin-bottom: 36px; padding: 22px 26px; background-color: var(--bg-soft);
+    border-left: 4px solid var(--amber); border-radius: 4px;
+    font-size: 14px; line-height: 1.85;
+}
+.synopsis p { margin-bottom: 14px; }
+.synopsis p:last-child { margin-bottom: 0; }
+.synopsis strong { color: var(--amber); font-weight: 600; }
+.synopsis em { color: var(--ink); font-style: italic; }
+.scope-note {
+    font-family: 'Spline Sans Mono', monospace; font-size: 11px;
+    color: var(--ink-dim); font-style: normal; margin-top: 22px; line-height: 1.7;
+}
+
+h3 {
+    margin: 34px 0 10px; font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600; font-size: 17px; color: var(--ink);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 30px; }
+thead { background-color: #2a231c; position: sticky; top: 0; }
+th {
+    font-family: 'Spline Sans Mono', monospace; padding: 11px 9px; text-align: left;
+    font-weight: 500; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-dim); border-bottom: 1px solid var(--line);
+}
+td {
+    padding: 11px 9px; border-bottom: 1px solid rgba(58,49,40,0.6);
+    vertical-align: top; line-height: 1.7;
+}
+tbody tr:hover { background-color: rgba(232,176,75,0.05); }
+.year-album {
+    font-family: 'Spline Sans Mono', monospace; font-weight: 500;
+    color: var(--ink); width: 180px; font-size: 12px; line-height: 1.5;
+}
+.musician-role { display: block; margin-bottom: 2px; font-weight: 500; }
+.instrument {
+    font-family: 'Spline Sans Mono', monospace; color: var(--ink-dim);
+    font-size: 11px; font-style: normal;
+}
+
+.era-label {
+    font-family: 'Spline Sans Mono', monospace; display: inline-block;
+    padding: 3px 9px; border-radius: 3px; font-size: 10px; font-weight: 500;
+    letter-spacing: 0.1em; margin-bottom: 8px; margin-right: 6px;
+}
+
+/* One era-* class per era, assigned in the order the eras appear.
+   These seven are validated for this dark surface -- don't invent more. */
+.era-one   { border-left: 4px solid #4a93d8; }
+.era-two   { border-left: 4px solid #c9762f; }
+.era-three { border-left: 4px solid #b56fd0; }
+.era-four  { border-left: 4px solid #5aa832; }
+.era-five  { border-left: 4px solid #cf5566; }
+.era-six   { border-left: 4px solid #2aa294; }
+.era-seven { border-left: 4px solid #8f8ad4; }
+
+.era-label.one   { background-color: #273038; color: #96bad9; }
+.era-label.two   { background-color: #3e2b1a; color: #dbaa7c; }
+.era-label.three { background-color: #3a2937; color: #d0a6d5; }
+.era-label.four  { background-color: #2a341a; color: #9ec57e; }
+.era-label.five  { background-color: #3f2524; color: #df989b; }
+.era-label.six   { background-color: #21322c; color: #84c2b4; }
+.era-label.seven { background-color: #332e37; color: #bcb5d7; }
+
+.highlight-masterpiece {
+    background-color: #392e1c;
+    box-shadow: inset 0 0 10px rgba(232,176,75,0.12);
+    border-left: 6px solid var(--amber) !important;
+}
+
+.fmt {
+    font-family: 'Spline Sans Mono', monospace; display: inline-block;
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-dim); border: 1px solid var(--line); border-radius: 3px;
+    padding: 1px 5px; margin-top: 5px;
+}
+
+.project-header {
+    font-family: 'Fraunces', Georgia, serif; background-color: #2a231c;
+    color: var(--ink); padding: 14px 18px; border-radius: 4px 4px 0 0;
+    margin: 10px 0 0; font-size: 18px; font-weight: 600;
+}
+.project-desc {
+    background-color: var(--bg-soft); padding: 12px 18px; font-size: 13px;
+    color: var(--ink-dim); margin-bottom: 15px;
+    border-left: 4px solid var(--line); line-height: 1.7;
+}
+
+/* Most reports still carry a legend after the final table rather than a
+   synopsis at the top. Styled to match the synopsis so they read as
+   deliberate; the left border is neutral rather than amber to rank it
+   below a real synopsis. */
+.legend {
+    margin-top: 30px; padding: 20px 24px; background-color: var(--bg-soft);
+    border-left: 4px solid var(--line); border-radius: 4px;
+    font-size: 13px; line-height: 1.8;
+}
+.legend > strong { color: var(--amber); font-weight: 600; }
+.legend-item { margin-bottom: 14px; }
+.legend-item:last-child { margin-bottom: 0; }
+.legend-item strong { color: var(--amber); font-weight: 600; }
+
+a { color: var(--amber); }
+
+@media (max-width: 700px) {
+    body { padding: 0.6rem; }
+    .container { padding: 1.1rem; }
+    table { font-size: 12px; }
+    .year-album { width: auto; min-width: 120px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Michael Kiwanuka: Studio Albums Discography</h1>
+    <p class="subtitle">Musicians &amp; Instrumentation (2012–2026)</p>
+
+    <div class="synopsis">
+        <p><strong>Michael Kiwanuka</strong> was born on 3 May 1987 in Muswell Hill, North London, to Ugandan parents who had fled Idi Amin's regime. He came up as a guitarist, working as a session player for the grime and pop artists Chipmunk and Bashy, and put out his first EPs on Communion Records, including <em>Tell Me a Tale</em> (2011) and <em>I'm Getting Ready</em> (2011). He signed to Polydor in 2011, toured with Adele that year, and topped the BBC's Sound of 2012 poll. His debut, <em>Home Again</em>, was made in a basement studio on the Isle of Wight with <strong>Paul Butler</strong> of The Bees. It was warm, acoustic and indebted to Bill Withers, Otis Redding and Van Morrison, and it reached No. 4 in the UK and earned a Mercury Prize nomination.</p>
+        <p>The second act began with a record he threw away. Kiwanuka has said he scrapped an earlier follow-up, <em>Night Songs</em>, after an A&amp;R man discouraged it. He turned instead to <strong>Danger Mouse</strong> (Brian Burton) and <strong>Inflo</strong>, and <em>Love &amp; Hate</em> (2016) became a different kind of record. It was longer, heavier and more psychedelic, with Rosie Danvers' strings, gospel backing vocals and a ten-minute opener, "Cold Little Heart," that later served as the theme for HBO's <em>Big Little Lies</em>. It also took on race and identity head-on in "Black Man in a White World." It went to No. 1 in the UK and earned a second Mercury nomination.</p>
+        <p>He kept Danger Mouse and Inflo for <em>Kiwanuka</em> (2019), a self-titled statement about growing comfortable in his own skin. It won the 2020 Mercury Prize, his first win after two nominations, and reached No. 2 in the UK. <em>Small Changes</em> (2024) was their third consecutive album together. It was leaner and more intimate, built around Kiwanuka's guitar and the drums and keys of Inflo, with guests including bassist Pino Palladino, drummer James Gadson and Jimmy Jam on organ. It reached No. 2 in the UK.</p>
+        <p><em>Fudge</em> (2026) is the first album to break from that partnership. Kiwanuka produced it himself, mostly at Dreamers, a one-room studio near his Southampton home, with Dom Monks working on the recordings. It was started alongside <em>Small Changes</em> and finished before illness delayed it by almost a year. In September 2026 he said on Instagram that he had a severe stroke in July 2025, caused by high blood pressure, and is in rehabilitation in Hampshire. Live dates were cancelled. Since <em>Home Again</em> his path has run from folk-soul singer-songwriter to one of Britain's most acclaimed album-makers, and he is married with two children.</p>
+        <p class="scope-note">Scope: covers all five Michael Kiwanuka studio albums, 2012–2026. All are studio releases, so no format tags are used. Excluded: the 2011 EPs (<em>Tell Me a Tale</em>, <em>I'm Getting Ready</em>), the scrapped <em>Night Songs</em> sessions, singles, and deluxe-edition and live bonus material, apart from brief mentions. <em>Fudge</em> was announced for 23 October 2026 on Polydor, and sources I found confirm the date but not its release or reception; its chart position, singles and full personnel are listed as "details limited." Kiwanuka has no notable side projects, so none are covered.</p>
+    </div>
+
+    <h3><span class="era-label one">THE ISLE OF WIGHT DEBUT (2012)</span> Folk-Soul in a Basement Studio</h3>
+    <table>
+        <thead>
+            <tr><th>Album / Year</th><th>Artist's Role</th><th>Producers &amp; Key Musicians</th><th>Label / Notes</th></tr>
+        </thead>
+        <tbody>
+            <tr class="era-one highlight-masterpiece">
+                <td class="year-album">⭐ Home Again<br/>2012</td>
+                <td><span class="musician-role">Michael Kiwanuka</span><span class="instrument">vocals, guitars, bass</span></td>
+                <td>Paul Butler (The Bees), producer and mixer (also drums, piano and other instruments); Andy Parkin (violin), Paul Armfield (double bass), Tim Parkin (trumpet, Rhodes), Gary Plumley (flute, saxophone)</td>
+                <td>Polydor (UK, 12 March 2012); Interscope (US, 8 May 2012). Recorded 2011–12 at The Steam Rooms, the basement studio in Butler's house in Ventnor, Isle of Wight. The singles were "Home Again" (UK No. 29), "I'm Getting Ready", "I'll Get Along" and "Bones". It reached No. 4 in the UK and No. 1 in the Netherlands, went gold in the UK, and was nominated for the 2012 Mercury Prize. The deluxe edition adds alternate Ethan Johns session versions of "I'll Get Along" and "I Won't Lie."</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3><span class="era-label two">THE DANGER MOUSE TURN (2016)</span> Psychedelic Soul &amp; Black Man in a White World</h3>
+    <table>
+        <thead>
+            <tr><th>Album / Year</th><th>Artist's Role</th><th>Producers &amp; Key Musicians</th><th>Label / Notes</th></tr>
+        </thead>
+        <tbody>
+            <tr class="era-two highlight-masterpiece">
+                <td class="year-album">⭐ Love and Hate<br/>2016</td>
+                <td><span class="musician-role">Michael Kiwanuka</span><span class="instrument">vocals, guitars, some bass and piano</span></td>
+                <td>Danger Mouse, Inflo and Paul Butler, producers; Danger Mouse (bass, percussion, piano, organ), Inflo (piano, drums), Graham Godfrey (drums), Wired Strings with Rosie Danvers (string arrangements)</td>
+                <td>Polydor (UK) / Interscope (US), 15 July 2016. Recorded in Los Angeles (The Sound Factory, Panoramic, Seahorse), London (Metropolis, Miloco, RAK) and Chale Abbey on the Isle of Wight. The opener "Cold Little Heart" runs almost ten minutes and later became the theme of <em>Big Little Lies</em>. "Black Man in a White World" is its most direct song about race. It went to No. 1 in the UK, was shortlisted for the Mercury Prize, and scored 86 on Metacritic.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3><span class="era-label three">THE INFLO TRILOGY (2019–2024)</span> Mercury Winner &amp; Small Rooms</h3>
+    <table>
+        <thead>
+            <tr><th>Album / Year</th><th>Artist's Role</th><th>Producers &amp; Key Musicians</th><th>Label / Notes</th></tr>
+        </thead>
+        <tbody>
+            <tr class="era-three highlight-masterpiece">
+                <td class="year-album">⭐ Kiwanuka<br/>2019</td>
+                <td><span class="musician-role">Michael Kiwanuka</span><span class="instrument">vocals, guitars, bass, organ, piano, synthesizer</span></td>
+                <td>Inflo (all tracks) and Danger Mouse (nine tracks), producers; Inflo (drums, keyboards, backing vocals), Kadeem Clarke (keys), Danger Mouse (programming, electric guitar), Jean Kelly (harp), Dizzy Daniel Moorehead (saxophone), George Hogg (trumpet), Chloe Vincent (flute), Saundra Williams (backing vocals), Rosie Danvers (cello, string arrangements)</td>
+                <td>Polydor / Interscope, 1 November 2019. Singles: "You Ain't the Problem", "Hero", "Piano Joint (This Kind of Love)" and "Light". It runs 14 tracks and 51 minutes, from the seven-minute "Hard to Say Goodbye" to the closing "Light." It reached No. 2 in the UK, won the 2020 Mercury Prize and was nominated for a Grammy for Best Rock Album and a Brit.</td>
+            </tr>
+            <tr class="era-three highlight-masterpiece">
+                <td class="year-album">⭐ Small Changes<br/>2024</td>
+                <td><span class="musician-role">Michael Kiwanuka</span><span class="instrument">vocals, guitar, bass, some drums</span></td>
+                <td>Danger Mouse and Inflo, producers; Inflo (drums, keyboards), Rosie Danvers (strings), Pino Palladino (bass, "Rebel Soul"), James Gadson (drums, "Follow Your Dreams"), Jimmy Jam (organ)</td>
+                <td>Polydor / Interscope, 22 November 2024, his first new music in three years. Singles: "Floating Parade", "Lowdown (Part I) / (Part II)" and "The Rest of Me". Eleven tracks in 40 minutes. It reached No. 2 in the UK and scored 83 on Metacritic. Recording location: details limited.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3><span class="era-label four">SELF-PRODUCED (2026)</span> Dreamers Studio &amp; Recovery</h3>
+    <table>
+        <thead>
+            <tr><th>Album / Year</th><th>Artist's Role</th><th>Producers &amp; Key Musicians</th><th>Label / Notes</th></tr>
+        </thead>
+        <tbody>
+            <tr class="era-four highlight-masterpiece">
+                <td class="year-album">⭐ Fudge<br/>2026</td>
+                <td><span class="musician-role">Michael Kiwanuka</span><span class="instrument">vocals; other instruments: details limited</span></td>
+                <td>Kiwanuka, producer — the first album without Danger Mouse and Inflo; Dom Monks worked on the recordings; Joe Connell (multi-instrumentalist), Rosie Danvers (strings), Henry Rankin and Harry Fausing Smith's quartet (strings, recorded at Dreamers)</td>
+                <td>Polydor, announced for 23 October 2026. Twelve tracks, including "Summer Clothes", "California", "Stars" and "Swings and Roundabouts." Recorded mostly at Dreamers near his Southampton home and in Frome. The seven-minute "Love in My Heart" came from an improvised session and convinced him it could be a full album. Cover art by Stevie Gee. Release was delayed almost a year by his stroke. Chart and singles details limited.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
