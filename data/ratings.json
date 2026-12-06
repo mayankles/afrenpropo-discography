@@ -7,7 +7,7 @@
  "sessions_rated": 57,
  "sessions_dated": 57,
  "sessions_listed": 63,
- "reports": 16,
+ "reports": 17,
  "overall_average": 7.14,
  "curator": {
   "Nick": {
@@ -1698,7 +1698,7 @@
    "small changes",
    "home again"
   ],
-  "has_report": false
+  "has_report": true
  },
  "current_issue": null
 }
