@@ -4,17 +4,17 @@
   "Evan",
   "Mayank"
  ],
- "sessions_rated": 57,
- "sessions_dated": 57,
- "sessions_listed": 63,
+ "sessions_rated": 58,
+ "sessions_dated": 58,
+ "sessions_listed": 64,
  "reports": 17,
- "overall_average": 7.14,
+ "overall_average": 7.16,
  "curator": {
   "Nick": {
-   "picks": 19,
-   "curator_score": 6.72,
-   "self_score": 7.91,
-   "gap": 1.19
+   "picks": 20,
+   "curator_score": 6.78,
+   "self_score": 7.94,
+   "gap": 1.16
   },
   "Evan": {
    "picks": 19,
@@ -23,23 +23,28 @@
    "gap": 0.77
   },
   "Mayank": {
-   "picks": 18,
-   "curator_score": 6.82,
-   "self_score": 7.71,
-   "gap": 0.89
+   "picks": 19,
+   "curator_score": 6.79,
+   "self_score": 7.67,
+   "gap": 0.88
   }
  },
  "taste": {
-  "Evan|Nick": 0.358,
-  "Evan|Mayank": 0.162,
-  "Mayank|Nick": 0.238
+  "Evan|Nick": 0.362,
+  "Evan|Mayank": 0.168,
+  "Mayank|Nick": 0.249
  },
  "contrarian": {
-  "Nick": 1.14,
-  "Evan": 1.12,
-  "Mayank": 1.04
+  "Nick": 1.13,
+  "Evan": 1.11,
+  "Mayank": 1.02
  },
  "genres": [
+  {
+   "genre": "Soul",
+   "sessions": 1,
+   "average": 8.12
+  },
   {
    "genre": "Funk/Soul",
    "sessions": 4,
@@ -438,6 +443,12 @@
    "artist": "Blues Traveler",
    "average": 6.43,
    "rolling6": 7.14
+  },
+  {
+   "date": "2026-12-04",
+   "artist": "Michael Kiwanuka",
+   "average": 8.12,
+   "rolling6": 7.27
   }
  ],
  "ranked": [
@@ -586,6 +597,28 @@
     "Blues Funeral",
     "Bubblegum",
     "Hawk"
+   ]
+  },
+  {
+   "artist": "Michael Kiwanuka",
+   "slug": "michael_kiwanuka",
+   "submitter": "Nick",
+   "genre": "Soul",
+   "start": "2026-12-04",
+   "average": 8.12,
+   "stdev": 0.366,
+   "scores": {
+    "Nick": 8.5,
+    "Evan": 7.77,
+    "Mayank": 8.1
+   },
+   "has_report": true,
+   "albums": [
+    "Love and Hate",
+    "kiwanuka",
+    "fudge",
+    "small changes",
+    "home again"
    ]
   },
   {
@@ -1399,7 +1432,7 @@
   {
    "artist": "Blues Traveler",
    "slug": "blues_traveler",
-   "submitter": null,
+   "submitter": "Mayank",
    "genre": "Rock",
    "start": "2026-11-12",
    "average": 6.43,
@@ -1675,30 +1708,23 @@
    "submitter": null
   },
   {
-   "artist": "Michael Kiwanuka",
-   "slug": "michael_kiwanuka",
-   "submitter": null
-  },
-  {
    "artist": "Jeff Lynne & ELO",
    "slug": "jeff_lynne_elo",
    "submitter": "Evan"
+  },
+  {
+   "artist": "Nat King Cole",
+   "slug": "nat_king_cole",
+   "submitter": "Evan"
   }
  ],
- "current": {
-  "artist": "Michael Kiwanuka",
-  "slug": "michael_kiwanuka",
-  "submitter": null,
-  "start": null,
-  "end": null,
-  "albums": [
-   "Love and Hate",
-   "kiwanuka",
-   "fudge",
-   "small changes",
-   "home again"
+ "current": null,
+ "current_issue": {
+  "kind": "multiple",
+  "rows": [
+   46,
+   77
   ],
-  "has_report": true
- },
- "current_issue": null
+  "message": "Expected one green row, found 2 (rows [46, 77]). Clear the extras so the current artist is unambiguous."
+ }
 }
