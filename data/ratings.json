@@ -7,7 +7,7 @@
  "sessions_rated": 58,
  "sessions_dated": 58,
  "sessions_listed": 64,
- "reports": 17,
+ "reports": 18,
  "overall_average": 7.16,
  "curator": {
   "Nick": {
@@ -1731,7 +1731,7 @@
    "Nat King Cole Sings / George Shearing Plays",
    "The Christmas Song"
   ],
-  "has_report": false
+  "has_report": true
  },
  "current_issue": {
   "kind": "resolved",
