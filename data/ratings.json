@@ -434,7 +434,7 @@
   },
   {
    "date": "2026-10-23",
-   "artist": "Roy Orbinson",
+   "artist": "Roy Orbison",
    "average": 7.63,
    "rolling6": 7.46
   },
@@ -894,8 +894,8 @@
    ]
   },
   {
-   "artist": "Roy Orbinson",
-   "slug": "roy_orbinson",
+   "artist": "Roy Orbison",
+   "slug": "roy_orbison",
    "submitter": "Evan",
    "genre": "Rockabilly",
    "start": "2026-10-23",

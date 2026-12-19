@@ -44,8 +44,9 @@ FUZZY_THRESHOLD = 0.85
 
 # Reports are dead ends without this: nothing else on the page leads back.
 NAV_HTML = """    <nav class="report-nav">
-        <a href="../index.html">&larr; Hit List</a>
-        <a href="../archive.html">All reports</a>
+        <a href="../index.html">&larr; Home</a>
+        <a href="../archive.html">Discographies</a>
+        <a href="../stats.html">Stats Lab</a>
     </nav>
 """          # 'eruope 72' -> 'Europe 72' scores 0.90
 
