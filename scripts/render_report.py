@@ -40,7 +40,14 @@ REPORT_DIR = REPO / "html"
 # contrast and colour-blind separation, and the order keeps adjacent eras apart.
 ERA_SLOTS = ["one", "two", "three", "four", "five", "six", "seven"]
 
-FUZZY_THRESHOLD = 0.85          # 'eruope 72' -> 'Europe 72' scores 0.90
+FUZZY_THRESHOLD = 0.85
+
+# Reports are dead ends without this: nothing else on the page leads back.
+NAV_HTML = """    <nav class="report-nav">
+        <a href="../index.html">&larr; Hit List</a>
+        <a href="../archive.html">All reports</a>
+    </nav>
+"""          # 'eruope 72' -> 'Europe 72' scores 0.90
 
 
 class ReportError(RuntimeError):
@@ -229,6 +236,8 @@ def render(r: dict, highlights: set[str]) -> str:
     w("</head>")
     w("<body>")
     w('<div class="container">')
+    for line in NAV_HTML.rstrip("\n").split("\n"):
+        w(line)
     w(f"    <h1>{inline(title)}</h1>")
     w(f'    <p class="subtitle">{inline(r["subtitle"])}</p>')
 

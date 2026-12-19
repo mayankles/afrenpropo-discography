@@ -147,6 +147,17 @@ tbody tr:hover { background-color: rgba(232,176,75,0.05); }
 .legend-item:last-child { margin-bottom: 0; }
 .legend-item strong { color: var(--amber); font-weight: 600; }
 
+.report-nav {
+    display: flex; flex-wrap: wrap; gap: 1.4rem; margin-bottom: 1.8rem;
+    font-family: 'Spline Sans Mono', monospace; font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+}
+.report-nav a {
+    color: var(--ink-dim); text-decoration: none;
+    border-bottom: 1px solid var(--line); padding-bottom: 3px;
+}
+.report-nav a:hover { color: var(--amber); border-color: var(--amber); }
+
 a { color: var(--amber); }
 
 @media (max-width: 700px) {
@@ -159,6 +170,10 @@ a { color: var(--amber); }
 </head>
 <body>
 <div class="container">
+    <nav class="report-nav">
+        <a href="../index.html">&larr; Hit List</a>
+        <a href="../archive.html">All reports</a>
+    </nav>
     <h1>The Cramps: Studio Albums Discography</h1>
     <p class="subtitle">Musicians &amp; Instrumentation (1980–2026)</p>
 

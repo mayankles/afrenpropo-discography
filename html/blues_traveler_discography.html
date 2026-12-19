@@ -147,6 +147,17 @@ tbody tr:hover { background-color: rgba(232,176,75,0.05); }
 .legend-item:last-child { margin-bottom: 0; }
 .legend-item strong { color: var(--amber); font-weight: 600; }
 
+.report-nav {
+    display: flex; flex-wrap: wrap; gap: 1.4rem; margin-bottom: 1.8rem;
+    font-family: 'Spline Sans Mono', monospace; font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+}
+.report-nav a {
+    color: var(--ink-dim); text-decoration: none;
+    border-bottom: 1px solid var(--line); padding-bottom: 3px;
+}
+.report-nav a:hover { color: var(--amber); border-color: var(--amber); }
+
 a { color: var(--amber); }
 
 @media (max-width: 700px) {
@@ -159,6 +170,10 @@ a { color: var(--amber); }
 </head>
 <body>
 <div class="container">
+    <nav class="report-nav">
+        <a href="../index.html">&larr; Hit List</a>
+        <a href="../archive.html">All reports</a>
+    </nav>
     <h1>Blues Traveler: Studio Albums Discography</h1>
     <p class="subtitle">Musicians &amp; Instrumentation (1990–2023)</p>
 
@@ -176,14 +191,14 @@ a { color: var(--amber); }
             <tr><th>Album / Year</th><th>Core Members</th><th>Collaborators / Producers</th><th>Label / Notes</th></tr>
         </thead>
         <tbody>
-            <tr class="era-one">
-                <td class="year-album">Blues Traveler<br/>1990</td>
+            <tr class="era-one highlight-masterpiece">
+                <td class="year-album">⭐ Blues Traveler<br/>1990</td>
                 <td><span class="musician-role">John Popper</span><span class="instrument">vocals, harmonica</span><span class="musician-role">Chan Kinchla</span><span class="instrument">guitar</span><span class="musician-role">Bobby Sheehan</span><span class="instrument">bass</span><span class="musician-role">Brendan Hill</span><span class="instrument">drums</span></td>
                 <td>Justin Niebank, producer; Joan Osborne (backing vocals), Howie Wyeth (piano), Arnie Lawrence (soprano sax), Chris Barron (backing vocals)</td>
                 <td>A&amp;M. Recorded February 19 to March 3, 1990, and released that May. Jam-structured songs built on basic blues riffs, with Popper's harmonica at the centre. Peaked at No. 136 on the Billboard 200 and later went gold.</td>
             </tr>
-            <tr class="era-one">
-                <td class="year-album">Travelers and Thieves<br/>1991</td>
+            <tr class="era-one highlight-masterpiece">
+                <td class="year-album">⭐ Travelers and Thieves<br/>1991</td>
                 <td><span class="musician-role">John Popper</span><span class="instrument">vocals, harmonica</span><span class="musician-role">Chan Kinchla</span><span class="instrument">guitar</span><span class="musician-role">Bobby Sheehan</span><span class="instrument">bass</span><span class="musician-role">Brendan Hill</span><span class="instrument">drums</span></td>
                 <td>Jim Gaines and Blues Traveler, producers; Gregg Allman (Hammond B3, vocals on "Mountain Cry"), Chris Barron (backing vocals)</td>
                 <td>A&amp;M. Recorded in 1991 at Master Sound in Astoria, Queens, and RPM Studios in Manhattan; released September 3. Singles were "All in the Groove," "Sweet Pain" and "Mountain Cry." Peaked at No. 125 and went gold. An early two-CD pressing bundled the live <em>On Tour Forever</em>.</td>
@@ -203,8 +218,8 @@ a { color: var(--amber); }
             <tr><th>Album / Year</th><th>Core Members</th><th>Collaborators / Producers</th><th>Label / Notes</th></tr>
         </thead>
         <tbody>
-            <tr class="era-two">
-                <td class="year-album">four<br/>1994</td>
+            <tr class="era-two highlight-masterpiece">
+                <td class="year-album">⭐ four<br/>1994</td>
                 <td><span class="musician-role">John Popper</span><span class="instrument">vocals, harmonica</span><span class="musician-role">Chan Kinchla</span><span class="instrument">guitar</span><span class="musician-role">Bobby Sheehan</span><span class="instrument">bass</span><span class="musician-role">Brendan Hill</span><span class="instrument">drums</span></td>
                 <td>Michael Barbiero and Steve Thompson, producers; Warren Haynes (slide guitar on "The Mountains Win Again"), Chuck Leavell, Paul Shaffer</td>
                 <td>A&amp;M. Recorded 1993–94 at Bearsville Studios in Woodstock, New York; released September 13, 1994. Peaked at No. 8, six times platinum in the U.S. and twice platinum in Canada. "Run-Around" reached No. 8 on the Hot 100 and won the 1995 Grammy for Best Rock Performance by a Duo or Group; "Hook" reached No. 23.</td>
@@ -230,8 +245,8 @@ a { color: var(--amber); }
                 <td>Brendan Hill, producer; artwork by Rich Homburger</td>
                 <td>Blues Traveler Publishing. Posted free on the band's website one track per week in autumn 2000, the first release after Sheehan's death and the first with Tad Kinchla and Ben Wilson. Drawn from an abandoned concept album about a young man who goes to war while struggling over a relationship. A planned commercial CD with an extra track was rejected by the label.</td>
             </tr>
-            <tr class="era-three">
-                <td class="year-album">Bridge<br/>2001</td>
+            <tr class="era-three highlight-masterpiece">
+                <td class="year-album">⭐ Bridge<br/>2001</td>
                 <td><span class="musician-role">John Popper</span><span class="instrument">vocals, harmonica</span><span class="musician-role">Chan Kinchla</span><span class="instrument">guitar</span><span class="musician-role">Tad Kinchla</span><span class="instrument">bass</span><span class="musician-role">Ben Wilson</span><span class="instrument">keyboards</span><span class="musician-role">Brendan Hill</span><span class="instrument">drums</span></td>
                 <td>Matt Wallace, producer; Warren Haynes (slide guitar)</td>
                 <td>A&amp;M. Recorded in 2000 and released May 8, 2001, the first full album after Sheehan's death and the last for A&amp;M. Peaked at No. 91. Marks Kinchla and Wilson's official studio debut.</td>
@@ -296,8 +311,8 @@ a { color: var(--amber); }
                 <td>Matt Rollings, producer</td>
                 <td>BMG. Recorded at Sound Emporium in Nashville and released October 12, 2018; the band's thirteenth studio album. Lead single "Accelerated Nation." Peaked at No. 14 on Independent Albums and No. 72 on Top Album Sales.</td>
             </tr>
-            <tr class="era-five">
-                <td class="year-album">Traveler's Blues<br/>2021<span class="fmt">Covers</span></td>
+            <tr class="era-five highlight-masterpiece">
+                <td class="year-album">⭐ Traveler's Blues<br/>2021<span class="fmt">Covers</span></td>
                 <td><span class="musician-role">John Popper</span><span class="instrument">vocals, harmonica</span><span class="musician-role">Chan Kinchla</span><span class="instrument">guitar</span><span class="musician-role">Tad Kinchla</span><span class="instrument">bass</span><span class="musician-role">Ben Wilson</span><span class="instrument">keyboards</span><span class="musician-role">Brendan Hill</span><span class="instrument">drums</span></td>
                 <td>Matt Rollings, producer; Josh Gruss, executive producer; Keb' Mo', Warren Haynes, John Scofield, Christone "Kingfish" Ingram, The War and Treaty, Mickey Raphael, Crystal Bowersox, Rita Wilson, Wendy Moten, Jared James Nichols</td>
                 <td>Round Hill. Classic blues covers recorded in 2020 in Nashville, Stamford, Memphis (Royal Studios) and Spring Hill, Tennessee. Reached No. 1 on Billboard's Top Blues Albums chart and was nominated for Best Traditional Blues Album at the 2022 Grammys, losing to Cedric Burnside. Singles "Funky Bitch" and "Ball and Chain."</td>

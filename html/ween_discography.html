@@ -135,6 +135,17 @@
     .legend-item:last-child { margin-bottom: 0; }
     .legend-item strong { color: var(--amber); font-weight: 600; }
 
+    .report-nav {
+    display: flex; flex-wrap: wrap; gap: 1.4rem; margin-bottom: 1.8rem;
+    font-family: 'Spline Sans Mono', monospace; font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+}
+.report-nav a {
+    color: var(--ink-dim); text-decoration: none;
+    border-bottom: 1px solid var(--line); padding-bottom: 3px;
+}
+.report-nav a:hover { color: var(--amber); border-color: var(--amber); }
+
     a { color: var(--amber); }
 
     @media (max-width: 700px) {
@@ -147,6 +158,10 @@
 </head>
 <body>
     <div class="container">
+    <nav class="report-nav">
+        <a href="../index.html">&larr; Hit List</a>
+        <a href="../archive.html">All reports</a>
+    </nav>
         <h1>Ween: Studio Albums Discography</h1>
         <p class="subtitle">Musicians and Instrumentation (1990–2007)</p>
 

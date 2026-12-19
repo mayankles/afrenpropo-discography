@@ -21,6 +21,7 @@ and would poison the stats page silently.
 from __future__ import annotations
 
 import argparse
+import datetime
 import io
 import json
 import math
@@ -271,8 +272,45 @@ def read_sessions(ws, header, header_row, members, aliases) -> list[dict]:
     return out
 
 
+def resolve_green_rows(candidates: list[dict], rows: list[int]) -> tuple[dict, str]:
+    """Pick the live session when more than one row is highlighted.
+
+    Forgetting to clear the previous artist's highlight is the ordinary way
+    this happens, and the sheet already says which row is finished: a session
+    everyone has scored is over. Ratings are the primary signal because the
+    date cells are often still blank when a session starts.
+    """
+    unfinished = [c for c in candidates if not c["complete"]]
+    if len(unfinished) == 1:
+        done = len(candidates) - 1
+        return unfinished[0], (f"the other {'is' if done == 1 else 'are'} already "
+                               f"fully rated")
+
+    if len(unfinished) > 1:
+        today = datetime.date.today().isoformat()
+        live = [c for c in unfinished
+                if c["start"] and c["end"] and c["start"] <= today <= c["end"]]
+        if len(live) == 1:
+            return live[0], "its session window is the one containing today"
+
+    if not unfinished:
+        detail = ("every one of them is fully rated, so none of them is the "
+                  "current session")
+    else:
+        detail = ("more than one is unrated and their session dates do not "
+                  "single one out")
+    raise SheetError(
+        f"Expected one green row, found {len(rows)} (rows {rows}), and "
+        f"{detail}. Clear the extras so the current artist is unambiguous.",
+        kind="multiple", rows=rows)
+
+
 def find_current(ws, header, header_row, members, aliases) -> dict:
-    """The one green-filled row. Raises if there isn't exactly one."""
+    """The green-filled session.
+
+    One green row is the normal case. Several can often still be resolved --
+    see resolve_green_rows -- and anything left genuinely ambiguous raises.
+    """
     rows = sorted({
         row
         for row in range(1, ws.max_row + 1)
@@ -284,15 +322,33 @@ def find_current(ws, header, header_row, members, aliases) -> dict:
             "No green-highlighted row found. The current artist is marked by "
             f"filling a row with {GREEN[2:]} (bright green).",
             kind="none")
+
+    sessions = {s["row"]: s for s in read_sessions(ws, header, header_row, members, aliases)}
+
     if len(rows) > 1:
-        raise SheetError(
-            f"Expected one green row, found {len(rows)} (rows {rows}). "
-            "Clear the extras so the current artist is unambiguous.",
-            kind="multiple", rows=rows)
+        candidates = [sessions[r] for r in rows if r in sessions]
+        if len(candidates) < len(rows):
+            missing = [r for r in rows if r not in sessions]
+            raise SheetError(
+                f"Found {len(rows)} green rows (rows {rows}), and row(s) "
+                f"{missing} hold no artist name. Clear the extras so the "
+                f"current artist is unambiguous.",
+                kind="multiple", rows=rows)
+        chosen, reason = resolve_green_rows(candidates, rows)
+        ignored = [c["row"] for c in candidates if c["row"] != chosen["row"]]
+        chosen = dict(chosen, resolved_from=rows, ignored_rows=ignored)
+        note = (f"{len(rows)} green rows ({rows}); using row {chosen['row']} "
+                f"({chosen['artist']}) because {reason}. Clear the stale "
+                f"highlight{'s' if len(ignored) > 1 else ''} when you get a chance.")
+        chosen["resolution_note"] = note
+        print(f"note: {note}", file=sys.stderr)
+        if os.environ.get("GITHUB_ACTIONS"):
+            print(f"::warning::{note}")
+        return chosen
+
     row = rows[0]
-    for session in read_sessions(ws, header, header_row, members, aliases):
-        if session["row"] == row:
-            return session
+    if row in sessions:
+        return sessions[row]
 
     # The row is green but read_sessions rejected it, so the Artist cell holds
     # something that is not a name. Say what is actually in it -- a smeared
@@ -498,7 +554,12 @@ def cmd_stats(args):
                                   "message": str(exc)}
         print(f"note: no current session ({exc})", file=sys.stderr)
     else:
-        stats["current_issue"] = None
+        # A resolved ambiguity is still worth showing: the stale highlight
+        # needs clearing, and the run log is not somewhere anyone looks.
+        stats["current_issue"] = (
+            {"kind": "resolved", "rows": current.get("ignored_rows", []),
+             "message": current["resolution_note"]}
+            if current.get("resolution_note") else None)
     out = Path(args.out) if args.out else DATA_FILE
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
