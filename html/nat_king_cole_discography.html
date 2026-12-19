@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nat King Cole - Studio Albums, Musicians &amp; Instrumentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,900&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Canonical report stylesheet -- the single source of truth for report
+   appearance. scripts/render_report.py inlines this into every generated
+   report. Edit here, re-render, and every report changes together. */
+
+:root {
+    --bg: #17130f; --bg-card: #1f1a15; --bg-soft: #251f19;
+    --ink: #f2e9db; --ink-dim: #a8997f; --amber: #e8b04b; --line: #3a3128;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Fraunces', Georgia, serif;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(232,176,75,0.06), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(200,133,43,0.05), transparent 45%);
+    background-attachment: fixed;
+    color: var(--ink);
+    padding: clamp(1rem, 3vw, 2.5rem);
+    line-height: 1.6;
+}
+.container {
+    max-width: 1500px; margin: 0 auto; background-color: var(--bg-card);
+    padding: clamp(1.4rem, 3vw, 2.4rem); border: 1px solid var(--line);
+    border-radius: 4px; box-shadow: 0 2px 28px rgba(0,0,0,0.45);
+}
+h1 {
+    font-family: 'Fraunces', Georgia, serif; font-weight: 900; text-align: center;
+    color: var(--ink); font-size: clamp(1.7rem, 4vw, 2.1rem);
+    letter-spacing: -0.015em; margin-bottom: 10px; line-height: 1.1;
+}
+.subtitle {
+    font-family: 'Spline Sans Mono', monospace; text-align: center;
+    color: var(--ink-dim); margin-bottom: 32px; font-size: 11px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+}
+
+.synopsis {
+    margin-bottom: 36px; padding: 22px 26px; background-color: var(--bg-soft);
+    border-left: 4px solid var(--amber); border-radius: 4px;
+    font-size: 14px; line-height: 1.85;
+}
+.synopsis p { margin-bottom: 14px; }
+.synopsis p:last-child { margin-bottom: 0; }
+.synopsis strong { color: var(--amber); font-weight: 600; }
+.synopsis em { color: var(--ink); font-style: italic; }
+.scope-note {
+    font-family: 'Spline Sans Mono', monospace; font-size: 11px;
+    color: var(--ink-dim); font-style: normal; margin-top: 22px; line-height: 1.7;
+}
+
+h3 {
+    margin: 34px 0 10px; font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600; font-size: 17px; color: var(--ink);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 30px; }
+thead { background-color: #2a231c; position: sticky; top: 0; }
+th {
+    font-family: 'Spline Sans Mono', monospace; padding: 11px 9px; text-align: left;
+    font-weight: 500; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-dim); border-bottom: 1px solid var(--line);
+}
+td {
+    padding: 11px 9px; border-bottom: 1px solid rgba(58,49,40,0.6);
+    vertical-align: top; line-height: 1.7;
+}
+tbody tr:hover { background-color: rgba(232,176,75,0.05); }
+.year-album {
+    font-family: 'Spline Sans Mono', monospace; font-weight: 500;
+    color: var(--ink); width: 180px; font-size: 12px; line-height: 1.5;
+}
+.musician-role { display: block; margin-bottom: 2px; font-weight: 500; }
+.instrument {
+    font-family: 'Spline Sans Mono', monospace; color: var(--ink-dim);
+    font-size: 11px; font-style: normal;
+}
+
+.era-label {
+    font-family: 'Spline Sans Mono', monospace; display: inline-block;
+    padding: 3px 9px; border-radius: 3px; font-size: 10px; font-weight: 500;
+    letter-spacing: 0.1em; margin-bottom: 8px; margin-right: 6px;
+}
+
+/* One era-* class per era, assigned in the order the eras appear.
+   These seven are validated for this dark surface -- don't invent more. */
+.era-one   { border-left: 4px solid #4a93d8; }
+.era-two   { border-left: 4px solid #c9762f; }
+.era-three { border-left: 4px solid #b56fd0; }
+.era-four  { border-left: 4px solid #5aa832; }
+.era-five  { border-left: 4px solid #cf5566; }
+.era-six   { border-left: 4px solid #2aa294; }
+.era-seven { border-left: 4px solid #8f8ad4; }
+
+.era-label.one   { background-color: #273038; color: #96bad9; }
+.era-label.two   { background-color: #3e2b1a; color: #dbaa7c; }
+.era-label.three { background-color: #3a2937; color: #d0a6d5; }
+.era-label.four  { background-color: #2a341a; color: #9ec57e; }
+.era-label.five  { background-color: #3f2524; color: #df989b; }
+.era-label.six   { background-color: #21322c; color: #84c2b4; }
+.era-label.seven { background-color: #332e37; color: #bcb5d7; }
+
+.highlight-masterpiece {
+    background-color: #392e1c;
+    box-shadow: inset 0 0 10px rgba(232,176,75,0.12);
+    border-left: 6px solid var(--amber) !important;
+}
+
+.fmt {
+    font-family: 'Spline Sans Mono', monospace; display: inline-block;
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-dim); border: 1px solid var(--line); border-radius: 3px;
+    padding: 1px 5px; margin-top: 5px;
+}
+
+.project-header {
+    font-family: 'Fraunces', Georgia, serif; background-color: #2a231c;
+    color: var(--ink); padding: 14px 18px; border-radius: 4px 4px 0 0;
+    margin: 10px 0 0; font-size: 18px; font-weight: 600;
+}
+.project-desc {
+    background-color: var(--bg-soft); padding: 12px 18px; font-size: 13px;
+    color: var(--ink-dim); margin-bottom: 15px;
+    border-left: 4px solid var(--line); line-height: 1.7;
+}
+
+/* Most reports still carry a legend after the final table rather than a
+   synopsis at the top. Styled to match the synopsis so they read as
+   deliberate; the left border is neutral rather than amber to rank it
+   below a real synopsis. */
+.legend {
+    margin-top: 30px; padding: 20px 24px; background-color: var(--bg-soft);
+    border-left: 4px solid var(--line); border-radius: 4px;
+    font-size: 13px; line-height: 1.8;
+}
+.legend > strong { color: var(--amber); font-weight: 600; }
+.legend-item { margin-bottom: 14px; }
+.legend-item:last-child { margin-bottom: 0; }
+.legend-item strong { color: var(--amber); font-weight: 600; }
+
+.report-nav {
+    display: flex; flex-wrap: wrap; gap: 1.4rem; margin-bottom: 1.8rem;
+    font-family: 'Spline Sans Mono', monospace; font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+}
+.report-nav a {
+    color: var(--ink-dim); text-decoration: none;
+    border-bottom: 1px solid var(--line); padding-bottom: 3px;
+}
+.report-nav a:hover { color: var(--amber); border-color: var(--amber); }
+
+a { color: var(--amber); }
+
+@media (max-width: 700px) {
+    body { padding: 0.6rem; }
+    .container { padding: 1.1rem; }
+    table { font-size: 12px; }
+    .year-album { width: auto; min-width: 120px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <nav class="report-nav">
+        <a href="../index.html">&larr; Home</a>
+        <a href="../archive.html">Discographies</a>
+        <a href="../stats.html">Stats Lab</a>
+    </nav>
+    <h1>Nat King Cole: Landmark Capitol Albums</h1>
+    <p class="subtitle">Musicians &amp; Instrumentation (1952–1965)</p>
+
+    <div class="synopsis">
+        <p><strong>Nathaniel Adams Coles</strong> was born in Montgomery, Alabama, in 1919 and made his name in Los Angeles as a jazz pianist. His King Cole Trio — <strong>Nat King Cole</strong> on piano, guitarist <strong>Oscar Moore</strong> and bassist <strong>Wesley Prince</strong> — was heard by Bing Crosby in 1938 and signed to Capitol Records by co-founder <strong>Johnny Mercer</strong>. "Straighten Up and Fly Right" topped the charts in 1944, and for years the trio was a small-group jazz act whose leader happened to sing with unusual ease. Cole's piano was lean, swinging and quietly influential, and it never really left his records: even at his most orchestral he kept coming back to it.</p>
+        <p>The pivot came in the early 1950s. "Unforgettable" (1951) and the string-backed ballads that followed made Cole a solo singer first and a pianist second, with arrangers such as <strong>Nelson Riddle</strong> building the lush settings. The albums here begin with that shift and then follow the richest stretch of the catalog, 1956–57. <em>After Midnight</em> is a return to small-group jazz, with guests including Harry "Sweets" Edison, Willie Smith, Juan Tizol and Stuff Smith. <em>Love Is the Thing</em>, with <strong>Gordon Jenkins</strong>' strings, is the great late-night ballad record and reached #1 on the Billboard albums chart. <em>Just One of Those Things</em>, arranged by <strong>Billy May</strong>, is the swingers' answer to it. Producer <strong>Lee Gillette</strong> oversaw most of this run.</p>
+        <p>The same years carried a great deal outside the music. In April 1956 three men linked to a white citizens' council attacked him on stage in Birmingham, Alabama. <em>The Nat King Cole Show</em> ran on NBC from November 1956 to December 1957, one of the first network programs hosted by a Black performer, and ended without a national sponsor. Cole later said that "Madison Avenue is afraid of the dark." He kept working across genres, with a Spanish-language record cut partly in Havana, the Riddle-arranged concept album <em>Wild Is Love</em>, a Christmas album, a collaboration with pianist <strong>George Shearing</strong>, and the country-folk crossover <em>Ramblin' Rose</em> (1962), which reached #3.</p>
+        <p>Cole, a heavy smoker, was diagnosed with lung cancer in December 1964. His left lung was removed in January 1965 and he died on February 15, 1965, at 45. His final studio album, <em>L-O-V-E</em>, reached #4. His afterlife has been long: his daughter <strong>Natalie Cole</strong> paired herself with his recording of "Unforgettable" in 1991, to seven Grammys the following year, and in 2022 his "The Christmas Song" reached #9 on the Hot 100 and entered the Library of Congress's National Recording Registry. The records here are the ones that show why the catalog holds up as more than nostalgia: a jazz pianist's phrasing inside some of the best pop arranging of the era.</p>
+        <p class="scope-note">Scope: a curated selection of 12 Capitol albums from 1952 to 1965, not a complete listing. Excluded: the King Cole Trio's 1940s releases (sets of 78s, many of them later regrouped as LPs), 10-inch and early 12-inch reissues and repackagings (e.g. <em>Harvest of Hits</em>, <em>Top Pops</em>, <em>The Piano Style of Nat King Cole</em>, whose 1955 sessions and 1955/1956 release date differ by source), the stereo re-recording set <em>The Nat King Cole Story</em> (1961), several 1958–64 albums such as <em>St. Louis Blues</em>, <em>The Very Thought of You</em>, <em>To Whom It May Concern</em>, <em>Welcome to the Club</em>, <em>A Mis Amigos</em>, <em>More Cole Español</em>, <em>Where Did Everyone Go?</em> and <em>Those Lazy-Hazy-Crazy Days of Summer</em>, the live <em>At the Sands</em> (1966), and posthumous compilations and archival releases (including Capitol's recent vault-series and film-song releases, which I did not research in detail). Many early-1950s Capitol LPs are repackagings of earlier singles, so their classification is contested. <em>The Christmas Song</em> is listed under its 1960 original release, <em>The Magic of Christmas</em>, and the later retitling noted in its row. Where personnel could not be confirmed, the row says "details limited."</p>
+    </div>
+
+    <h3><span class="era-label one">FROM TRIO TO SOLOIST (1952–1954)</span> Ballads, Strings &amp; "Unforgettable"</h3>
+    <table>
+        <thead>
+            <tr><th>Album / Year</th><th>Artist's Role</th><th>Arrangers &amp; Key Musicians</th><th>Label / Notes</th></tr>
+        </thead>
+        <tbody>
+            <tr class="era-one">
+                <td class="year-album">Penthouse Serenade<br/>1952</td>
+                <td><span class="musician-role">Nat King Cole</span><span class="instrument">piano, vocals</span></td>
+                <td>Details limited</td>
+                <td>Capitol. An intimate small-group piano album issued as a 10-inch LP; it came back in a 12-inch edition in 1955. Details of the sessions and lineup are limited here.</td>
+            </tr>
+            <tr class="era-one">
+                <td class="year-album">Nat King Cole Sings for Two in Love<br/>1953</td>
+                <td><span class="musician-role">Nat King Cole</span><span class="instrument">vocals</span></td>
+                <td>Nelson Riddle, arranger and conductor</td>
+                <td>Capitol. A ten-inch collection of romantic ballads, and an early pairing of Cole with Riddle, who would shape much of his work over the next decade. Also issued in 12-inch format in 1955.</td>
+            </tr>
+            <tr class="era-one">
+                <td class="year-album">Unforgettable<br/>1954</td>
+                <td><span class="musician-role">Nat King Cole</span><span class="instrument">vocals</span></td>
+                <td>Nelson Riddle, arranger and conductor on most sessions</td>
+                <td>Capitol (T-357). A set of sessions from 1950–54 anchored by the title song, recorded in 1951. RIAA Platinum. Its mix of earlier singles and newer sessions makes it as much a compilation of singles as a unified album, so its status as a studio album is arguable.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3><span class="era-label two">THE MIDNIGHT &amp; MAY SESSIONS (1956–1957)</span> Jazz Trio, Jenkins Strings &amp; Billy May Swing</h3>
+    <table>
+        <thead>
+            <tr><th>Album / Year</th><th>Artist's Role</th><th>Arrangers &amp; Key Musicians</th><th>Label / Notes</th></tr>
+        </thead>
+        <tbody>
+            <tr class="era-two highlight-masterpiece">
+                <td class="year-album">⭐ After Midnight<br/>1957</td>
+                <td><span class="musician-role">Nat King Cole</span><span class="instrument">piano, vocals</span><span class="musician-role">John Collins</span><span class="instrument">guitar</span><span class="musician-role">Charlie Harris</span><span class="instrument">bass</span><span class="musician-role">Lee Young</span><span class="instrument">drums</span></td>
+                <td>Guests: Harry "Sweets" Edison (trumpet), Willie Smith (alto sax), Juan Tizol (valve trombone), Stuff Smith (violin), Jack Costanzo (bongos)</td>
+                <td>Capitol (W-782). Recorded at Capitol's Hollywood studio from August to September 1956, a deliberate return to small-group jazz after years of orchestral records. It reached #13 on the Billboard albums chart. Later CD editions, including a 1987 <em>Complete After Midnight Sessions</em> and a 1999 Blue Note reissue, added unreleased tracks and alternate takes.</td>
+            </tr>
+            <tr class="era-two highlight-masterpiece">
+                <td class="year-album">⭐ Love Is the Thing<br/>1957</td>
+                <td><span class="musician-role">Nat King Cole</span><span class="instrument">vocals</span></td>
+                <td>Gordon Jenkins, arranger and conductor; Charlie LaVere (piano), Allan Reuss (guitar), Jack Ryan (bass), Lee Young (drums), plus a large string section</td>
+                <td>Capitol (W-824). Recorded December 19 and 28, 1956; produced by Lee Gillette, the first of four Cole albums with Jenkins. Cole is a singer only here, wrapped in strings. Reached #1 on the Billboard albums chart and was Cole's first gold album (RIAA Platinum in 1992). "Stardust" is the best-known track.</td>
+            </tr>
+            <tr class="era-two highlight-masterpiece">
+                <td class="year-album">⭐ Just One of Those Things<br/>1957</td>
+                <td><span class="musician-role">Nat King Cole</span><span class="instrument">vocals</span></td>
+                <td>Billy May, arranger and conductor; full personnel varied by session (details limited)</td>
+                <td>Capitol (W-903). Recorded July 10, 19, 31 and August 7, 1957; produced by Lee Gillette. The up-tempo companion to <em>Love Is the Thing</em>, built on May's brassy big-band writing, and the first of two full Cole albums with May. Reached #18 on the Billboard albums chart.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3><span class="era-label three">AROUND THE WORLD &amp; THE CONCEPT ALBUM (1958–1960)</span> Havana Strings, Riddle Romance &amp; Christmas</h3>
+    <table>
+        <thead>
+            <tr><th>Album / Year</th><th>Artist's Role</th><th>Arrangers &amp; Key Musicians</th><th>Label / Notes</th></tr>
+        </thead>
+        <tbody>
+            <tr class="era-three">
+                <td class="year-album">Cole Español<br/>1958</td>
+                <td><span class="musician-role">Nat King Cole</span><span class="instrument">vocals</span></td>
+                <td>Nelson Riddle, arranger and conductor; Armando Romeu Jr., arranger and conductor</td>
+                <td>Capitol. Orchestral tracks recorded in Havana, February 17, 18 and 20, 1958; Cole's vocals (in Spanish) were added in Hollywood in June. Produced by Lee Gillette. Reached #12 on the Billboard albums chart.</td>
+            </tr>
+            <tr class="era-three">
+                <td class="year-album">Wild Is Love<br/>1960</td>
+                <td><span class="musician-role">Nat King Cole</span><span class="instrument">vocals, narration</span></td>
+                <td>Nelson Riddle, arranger and conductor; Ralph Carmichael wrote the strings behind Cole's spoken narration</td>
+                <td>Capitol. Recorded March 1–2, 1960 at Capitol Studios; produced by James Ritz. A concept album in which a narrator chases a series of women and finds love by the end, with songs by Ray Rasch and Dotty Wayne. It reached #4 on Billboard's stereo LP chart and was nominated for the Album of the Year Grammy.</td>
+            </tr>
+            <tr class="era-three highlight-masterpiece">
+                <td class="year-album">⭐ The Christmas Song<br/>1960</td>
+                <td><span class="musician-role">Nat King Cole</span><span class="instrument">vocals</span></td>
+                <td>Ralph Carmichael, arranger and conductor; Ralph Carmichael Chorus</td>
+                <td>Capitol. Originally issued as <em>The Magic of Christmas</em>, recorded July 5–7, 1960 at Capitol Studios and produced by Lee Gillette; it is Cole's only full Christmas album. Reissued in 1963 under this title with a 1961 re-recording of the title song opening side one in place of "God Rest Ye Merry, Gentlemen." The song, written by Mel Tormé and Bob Wells, was first recorded by Cole in 1946. RIAA 6× Platinum.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3><span class="era-label four">THE FINAL YEARS (1961–1965)</span> Shearing, Country Crossover &amp; L-O-V-E</h3>
+    <table>
+        <thead>
+            <tr><th>Album / Year</th><th>Artist's Role</th><th>Arrangers &amp; Key Musicians</th><th>Label / Notes</th></tr>
+        </thead>
+        <tbody>
+            <tr class="era-four highlight-masterpiece">
+                <td class="year-album">⭐ Nat King Cole Sings / George Shearing Plays<br/>1962<span class="fmt">Nat King Cole &amp; George Shearing</span></td>
+                <td><span class="musician-role">Nat King Cole</span><span class="instrument">vocals</span><span class="musician-role">George Shearing</span><span class="instrument">piano</span></td>
+                <td>Ralph Carmichael, arranger and conductor; Shearing also arranged. Players include Emil Richards and Warren Chiasson (vibes), Al Hendrickson (guitar), Israel Crosby and Al McKibbon (bass), Shelly Manne and Vernell Fournier (drums), Armando Peraza (congas)</td>
+                <td>Capitol. Recorded December 19–22, 1961; produced by Lee Gillette. A co-billed meeting with the British-born pianist, which is why it carries the collaboration tag. It reached #27 on the Billboard albums chart. A 1987 reissue added three bonus tracks.</td>
+            </tr>
+            <tr class="era-four">
+                <td class="year-album">Ramblin' Rose<br/>1962</td>
+                <td><span class="musician-role">Nat King Cole</span><span class="instrument">vocals</span></td>
+                <td>Belford Hendricks, arranger and conductor</td>
+                <td>Capitol. Produced by Lee Gillette; country and folk songs including "Wolverton Mountain" and "Your Cheatin' Heart." A crossover surprise that reached #3 on the Billboard albums chart and stayed on it for more than three years. RIAA Platinum.</td>
+            </tr>
+            <tr class="era-four">
+                <td class="year-album">L-O-V-E<br/>1965</td>
+                <td><span class="musician-role">Nat King Cole</span><span class="instrument">vocals</span></td>
+                <td>Ralph Carmichael, arranger and conductor</td>
+                <td>Capitol (2195). The title track was cut at Capitol on June 3, 1964, with foreign-language vocals overdubbed in Las Vegas that August; the rest was recorded at Coast Recorders in San Francisco, December 1–3, 1964. December 3 was his last recording session; he was diagnosed with lung cancer that month. Charted in February 1965, the month Cole died, and peaked at #4.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
