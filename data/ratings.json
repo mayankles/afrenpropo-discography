@@ -1718,13 +1718,26 @@
    "submitter": "Evan"
   }
  ],
- "current": null,
- "current_issue": {
-  "kind": "multiple",
-  "rows": [
-   46,
-   77
+ "current": {
+  "artist": "Nat King Cole",
+  "slug": "nat_king_cole",
+  "submitter": "Evan",
+  "start": "2026-12-18",
+  "end": "2026-12-31",
+  "albums": [
+   "After Midnight",
+   "Love Is the Thing",
+   "Just One of Those Things",
+   "Nat King Cole Sings / George Shearing Plays",
+   "The Christmas Song"
   ],
-  "message": "Expected one green row, found 2 (rows [46, 77]). Clear the extras so the current artist is unambiguous."
+  "has_report": false
+ },
+ "current_issue": {
+  "kind": "resolved",
+  "rows": [
+   46
+  ],
+  "message": "2 green rows ([46, 77]); using row 77 (Nat King Cole) because the other is already fully rated. Clear the stale highlight when you get a chance."
  }
 }
