@@ -26,7 +26,9 @@ by creative era, with personnel, instrumentation, producers, labels, and context
 ├── scripts/
 │   ├── render_report.py    # YAML -> HTML. Owns all presentation.
 │   ├── report_template.css # the stylesheet, one copy for every report
+│   ├── refresh_reports.py  # re-renders every report from the spreadsheet
 │   ├── club.py             # reads the club spreadsheet
+│   ├── textnorm.py         # shared name folding
 │   └── artists.json        # artist name -> report slug
 └── html/                   # GENERATED -- do not hand-edit
     └── <artist_slug>_discography.html

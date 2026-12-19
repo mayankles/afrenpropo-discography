@@ -59,6 +59,31 @@ jobs:
 
       # Runs after the stats refresh on purpose: if the green row is missing or
       # ambiguous this step fails the build, and the ratings should update anyway.
+      # Every report, not just the current artist's. A report written before
+      # its albums were chosen used to stay unstarred forever, because by the
+      # time they were entered the club had moved on -- blues_traveler and
+      # dolly_parton both sat with no highlights at all. Rendering is
+      # idempotent, so a report that is already right produces identical bytes
+      # and commits nothing. This runs before anything switches branches, so
+      # it only ever commits to main. [skip ci] stops the html/** push trigger
+      # starting a second run.
+      - name: Refresh every report from the spreadsheet
+        env:
+          CLUB_SHEET_ID: ${{ secrets.CLUB_SHEET_ID }}
+        run: |
+          python3 scripts/refresh_reports.py
+          if git diff --quiet -- html/; then
+            echo "Every report already matches the spreadsheet."
+          else
+            echo "Reports changed:"
+            git --no-pager diff --stat -- html/
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add html/
+            git commit -m "Refresh reports from the spreadsheet [skip ci]"
+            git push
+          fi
+
       - name: Read the spreadsheet
         id: club
         env:
@@ -200,37 +225,6 @@ jobs:
         run: |
           python3 scripts/render_report.py "data/reports/${SLUG}.yaml" \
             --highlight "$ALBUMS"
-
-      # The club picks the artist first and the albums over the following days,
-      # so a report routinely lands before its highlights exist -- and once it
-      # exists, nothing used to look at it again. Rendering is idempotent, so
-      # re-run it and commit only when the output actually changes. This also
-      # carries stylesheet changes into every YAML-backed report for free.
-      # [skip ci] keeps the html/** push trigger from starting a second run.
-      - name: Re-render the existing report
-        if: steps.club.outputs.needed == 'false' && steps.club.outputs.slug != ''
-        env:
-          SLUG: ${{ steps.club.outputs.slug }}
-          ALBUMS: ${{ steps.club.outputs.albums }}
-        run: |
-          SOURCE="data/reports/${SLUG}.yaml"
-          PAGE="html/${SLUG}_discography.html"
-          if [ ! -f "$SOURCE" ]; then
-            echo "No ${SOURCE} -- this report predates the YAML format. Skipping."
-            exit 0
-          fi
-          python3 scripts/render_report.py "$SOURCE" --highlight "$ALBUMS"
-          if git diff --quiet -- "$PAGE"; then
-            echo "Already up to date with the spreadsheet."
-          else
-            echo "Highlights changed; committing."
-            git --no-pager diff --stat -- "$PAGE"
-            git config user.name  "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add "$PAGE"
-            git commit -m "Update ${SLUG} highlights from the spreadsheet [skip ci]"
-            git push
-          fi
 
       - name: Open a pull request
         if: steps.club.outputs.needed == 'true' && steps.branch.outputs.exists == 'false'

@@ -15,6 +15,7 @@ There's also a [Stats Lab](stats.html) page: ratings, taste correlations, genre 
 - All report pages live in the [`html/`](html/) folder.
 - The landing page (`index.html`) is the **Hit List**: club stats, what's currently on the turntable, and every rated session in a sortable table, all read from `data/ratings.json`.
 - `archive.html` queries the GitHub API at load time and **automatically lists every `.html` file** in `html/`. No manual link editing needed.
+- Every report is re-rendered from the spreadsheet on each sync, so highlights appear even when the albums are chosen after the report is written.
 - `stats.html` renders the charts — curator scores, taste correlation, the rating trend over time.
 - The [Stats Lab](stats.html) renders `data/ratings.json`, which is regenerated from the spreadsheet.
 - Hosted free via GitHub Pages.
